@@ -10,7 +10,6 @@ import vueDevToolsAccessibility from 'vue-dev-tools-accessibility';
 
 const config = defineConfig({
   build: {
-    sourcemap: true,
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -42,7 +41,8 @@ const config = defineConfig({
           ]
         }
       }
-    }
+    },
+    sourcemap: true
   },
   plugins: [
     vue(),
