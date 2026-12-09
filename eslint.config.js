@@ -1,43 +1,33 @@
+/* eslint-disable import-x/no-extraneous-dependencies */
+
 import path from 'node:path';
 
 import pluginJs from '@eslint/js';
 import tjwBase from 'eslint-config-tjw-base';
-import tjwImport from 'eslint-config-tjw-import';
+import tjwImport from 'eslint-config-tjw-import-x';
 import tjwVue from 'eslint-config-tjw-vue';
-import pluginImport from 'eslint-plugin-import';
+import pluginImport from 'eslint-plugin-import-x';
 import pluginVue from 'eslint-plugin-vue';
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility';
-import globals from 'globals';
 
 const __dirname = import.meta.dirname;
 const vue3Recommended = pluginVue.configs['flat/recommended'];
 const vueA11yRecommended = pluginVueA11y.configs['flat/recommended'];
 
-export default [
+const config = [
   pluginJs.configs.recommended,
-  tjwBase.configs.recommended,
-
   pluginImport.flatConfigs.recommended,
-  tjwImport,
-
   ...vue3Recommended,
   ...vueA11yRecommended,
+  tjwBase.configs.recommended,
+  tjwImport,
   tjwVue,
-
   {
     languageOptions: {
-      globals: globals.browser
+      ecmaVersion: 2026
     },
     rules: {
-      'import/no-anonymous-default-export': 'off',
-      'import/no-extraneous-dependencies': 'off',
-      'import/no-namespace': 'off',
-      'import/no-unresolved': 'off',
-      'import/no-unused-modules': 'off',
-
-      'vue/no-multiple-template-root': [
-        'off'
-      ],
+      'import-x/no-unused-modules': 'off',
       'vuejs-accessibility/label-has-for': [
         'error',
         {
@@ -50,7 +40,7 @@ export default [
       ]
     },
     settings: {
-      'import/resolver': {
+      'import-x/resolver': {
         vite: {
           viteConfig: {
             resolve: {
@@ -64,3 +54,5 @@ export default [
     }
   }
 ];
+
+export default config;
